@@ -5,6 +5,7 @@ project(WaterfallComponent VERSION 0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Core)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -18,6 +19,8 @@ qt_add_qml_module(appWaterfallComponent
     QML_FILES
         Main.qml
         QML_FILES WaterfallComponent.qml
+        SOURCES BearingLine.h BearingLine.cpp
+        SOURCES BearingLineManager.h BearingLineManager.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -34,6 +37,7 @@ set_target_properties(appWaterfallComponent PROPERTIES
 target_link_libraries(appWaterfallComponent
     PRIVATE Qt6::Quick
 )
+target_link_libraries(appWaterfallComponent PRIVATE Qt6::Core)
 
 include(GNUInstallDirs)
 install(TARGETS appWaterfallComponent
